@@ -6,6 +6,7 @@ OC.L10N.register(
     "Loading …" : "Ielādē…",
     "Saving …" : "Saglabā ...",
     "Link copied" : "Saite nokopēta",
+    "Cannot copy, please copy the link manually" : "Nevar nokopēt, lūgums saiti nokopēt pašrocīgi",
     "Copy to clipboard" : "Kopēt starpliktuvē",
     "Conference" : "Konference",
     "Browser not supported" : "Pārlūks nav atbalstīts",

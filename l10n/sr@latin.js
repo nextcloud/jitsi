@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Loading …" : "Učitavanje...",
     "Link copied" : "Veza iskopirana",
+    "Cannot copy, please copy the link manually" : "Ne mogu da kopiram, kopirajte vezu ručno",
+    "Copy to clipboard" : "Kopiraj u ostavu",
     "Browser" : "Pregledač",
     "Help" : "Pomoć",
     "Camera" : "Kamera"
