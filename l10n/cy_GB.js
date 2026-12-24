@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Loading …" : "Yn llwytho …",
     "Link copied" : "Dolen wedi'i gopïo",
+    "Cannot copy, please copy the link manually" : "Methu copïo, copïwch y ddolen â llaw",
+    "Copy to clipboard" : "Copïo i'r clipfwrdd",
     "Conference" : "Cynhadledd",
     "Help" : "Cymorth"
 },

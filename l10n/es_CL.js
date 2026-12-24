@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Loading …" : "Cargando …",
     "save" : "guardar",
+    "Cannot copy, please copy the link manually" : "No se ha podido copiar, por favor, copia el enlace manualmente",
     "Copy to clipboard" : "Copiar al portapapeles",
     "Browser" : "Navegador",
     "Help" : "Ayuda",

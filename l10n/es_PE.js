@@ -2,6 +2,7 @@ OC.L10N.register(
     "jitsi",
     {
     "Link copied" : "Enlace copiado",
+    "Cannot copy, please copy the link manually" : "No se ha podido copiar, por favor, copia el enlace manualmente",
     "Copy to clipboard" : "Copiar al portapapeles",
     "Help" : "Ayuda",
     "Delete room" : "Eliminar cuarto"
