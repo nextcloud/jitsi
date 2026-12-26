@@ -5,7 +5,7 @@ OC.L10N.register(
     "Jitsi Integration" : "Jitsi 整合",
     "Conferences" : "會議",
     "Jitsi Integration (unofficial)" : "Jitsi 整合（非官方）",
-    "This app integrates Jitsi conferences into Nextcloud.\n\nFeatures:\n- 🎥 Easy online conferences in Nextcloud utilising Jitsi\n- 🔗 Sharable conference room links\n- 🔎 Shows conference rooms in the global search\n- ✅ System test before joining a conference\n\nPlease read the [documentation](https://github.com/nextcloud/jitsi)." : "此應用程式整合了 Jitsi 會議到 Nextcloud 中。\n\n功能：\n- 🎥 利用 Jitsi 在 Nextcloud  中輕鬆召開線上會議\n- 🔗 可分享的會議室連結\n- 🔎 在全域搜尋中顯示會議室\n- ✅ 在加入會議前可進行系統測試\n\n請閱讀[文件](https://github.com/nextcloud/jitsi)。",
+    "This app integrates Jitsi conferences into Nextcloud.\n\nFeatures:\n- 🎥 Easy online conferences in Nextcloud utilising Jitsi\n- 🔗 Sharable conference room links\n- 🔎 Shows conference rooms in the global search\n- ✅ System test before joining a conference\n\nPlease read the [documentation](https://github.com/nextcloud/jitsi)." : "此應用程式整合了 Jitsi 會議到 Nextcloud 中。\n\n功能：\n- 🎥 利用 Jitsi 在 Nextcloud 中輕鬆召開線上會議\n- 🔗 可分享的會議室連結\n- 🔎 在全域搜尋中顯示會議室\n- ✅ 在加入會議前可進行系統測試\n\n請閱讀[文件](https://github.com/nextcloud/jitsi)。",
     "Please provide a Jitsi instance URL" : "請提供 Jitsi 站台 URL",
     "The server URL must start with https://" : "伺服器 URL 必須以 https:// 開頭",
     "It is highly recommended to set up a dedicated Jitsi instance" : "強烈建議設定專用 Jitsi 站台",
