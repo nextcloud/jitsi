@@ -32,9 +32,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nextcloud: stable25
-            php: '8.1'
-          - nextcloud: stable31
+          - nextcloud: stable32
+            php: '8.2'
+          - nextcloud: stable33
             php: '8.2'
           - nextcloud: stable34
             php: '8.2'

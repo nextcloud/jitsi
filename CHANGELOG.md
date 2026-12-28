@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Use the SPDX license identifier in app metadata.
+- Raised the minimum supported version to Nextcloud 32.
 
 ## 0.19.0
 ### Added
