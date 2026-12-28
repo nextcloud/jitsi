@@ -13,15 +13,14 @@
 
 ## Nextcloud compatibility
 
-The app declares compatibility with Nextcloud 25 through 35, including 34 and 35.
-Use a PHP version supported by your Nextcloud release: Nextcloud 34 supports
-PHP 8.2–8.5, and Nextcloud 35 supports PHP 8.3–8.5
+The app declares compatibility with Nextcloud 32 through 35.
+Use a PHP version supported by your Nextcloud release
 ([upstream PHP matrix](https://github.com/nextcloud/server/wiki/Releases-and-PHP-versions)).
 
 The compatibility workflow runs on pushes, pull requests and weekly. It builds
 the frontend, tests both the legacy XML and current JSON settings responses,
 and checks class loading, room serialization and conference response policies
-against Nextcloud 25, 31, 34, 35 and the development branch (`master`).
+against Nextcloud 32, 33, 34, 35 and the development branch (`master`).
 These API smoke checks do not replace a browser test of an installed server.
 
 Run the checks locally with:
