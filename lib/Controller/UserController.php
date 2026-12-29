@@ -5,27 +5,18 @@ declare(strict_types=1);
 namespace OCA\jitsi\Controller;
 
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 use OCP\IURLGenerator;
-use OCP\IConfig;
 use OCP\IUserSession;
 
 class UserController extends Controller {
-	/**
-	 * @var IUserSession
-	 */
-	private $userSession;
-
-	/**
-	 * @var IConfig
-	 */
-	private $config;
-
-	/**
-	 * @var IURLGenerator
-	 */
-	private $urlGenerator;
+	private IUserSession $userSession;
+	private IConfig $config;
+	private IURLGenerator $urlGenerator;
 
 	public function __construct(
 		string $AppName,
@@ -40,10 +31,8 @@ class UserController extends Controller {
 		$this->urlGenerator = $urlGenerator;
 	}
 
-	/**
-	 * @NoAdminRequired
-	 * @PublicPage
-	 */
+	#[NoAdminRequired]
+	#[PublicPage]
 	public function get(): DataResponse {
 		$user = $this->userSession->getUser();
 
@@ -67,7 +56,7 @@ class UserController extends Controller {
 		return $this->urlGenerator->linkToRouteAbsolute('core.avatar.getAvatar', [
 			'userId' => $uid,
 			'size' => 256,
-			'v' => $this->config->getUserValue($uid, 'avatar', 'version', 0)
+			'v' => $this->config->getUserValue($uid, 'avatar', 'version', 0),
 		]);
 	}
 }

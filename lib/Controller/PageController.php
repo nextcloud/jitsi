@@ -5,55 +5,51 @@ declare(strict_types=1);
 namespace OCA\jitsi\Controller;
 
 use OCA\jitsi\Config\Config;
-use OCP\AppFramework\Http\ContentSecurityPolicy;
-use OCP\AppFramework\Http\FeaturePolicy;
-use OCP\AppFramework\Http\Response;
+use OCA\jitsi\Service\PolicyBuilder;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
 use OCP\IUserSession;
 
-class PageController extends AbstractController {
+class PageController extends Controller {
+	private IUserSession $userSession;
+	private Config $appConfig;
+	private PolicyBuilder $policyBuilder;
+
 	public function __construct(
 		string $AppName,
 		IRequest $request,
 		IUserSession $userSession,
-		Config $appConfig
+		Config $appConfig,
+		PolicyBuilder $policyBuilder
 	) {
-		parent::__construct($AppName, $request, $userSession, $appConfig);
+		parent::__construct($AppName, $request);
+		$this->userSession = $userSession;
+		$this->appConfig = $appConfig;
+		$this->policyBuilder = $policyBuilder;
 	}
 
-	/**
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function index(): TemplateResponse {
-		if (($checkBrowserResult = $this->checkBrowser()) !== null) {
-			return $checkBrowserResult;
-		}
-
 		return new TemplateResponse('jitsi', 'index');
 	}
 
-	/**
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 * @PublicPage
-	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[PublicPage]
 	public function blank(): TemplateResponse {
 		return new TemplateResponse('jitsi', 'blank');
 	}
 
-	/**
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 * @PublicPage
-	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[PublicPage]
 	public function room(string $publicId): TemplateResponse {
-		if (($checkBrowserResult = $this->checkBrowser()) !== null) {
-			return $checkBrowserResult;
-		}
-
-		$loggedIn = $this->userSession->isLoggedIn();
+		$loggedIn = (bool) $this->userSession->isLoggedIn();
 		$renderAs = $loggedIn ? 'user' : 'public';
 
 		$response = new TemplateResponse(
@@ -68,41 +64,13 @@ class PageController extends AbstractController {
 			$renderAs
 		);
 
-		$this->setPolicies($response);
+		$this->policyBuilder->applyRoomPolicies(
+			$response,
+			$this->appConfig->jitsiServerUrl(),
+			$this->request->getServerProtocol(),
+			$this->request->getServerHost()
+		);
+
 		return $response;
-	}
-
-	private function setPolicies(Response $response): void {
-		$serverUrl = $this->appConfig->jitsiServerUrl();
-		$serverHost = $this->determineJitsiHost();
-
-		if ($serverUrl === null || $serverHost === null) {
-			return;
-		}
-
-		$csp = new ContentSecurityPolicy();
-		$csp->addAllowedFrameDomain($serverHost);
-		$response->setContentSecurityPolicy($csp);
-
-		$fp = new FeaturePolicy();
-		$fp->addAllowedCameraDomain('https://nextcloud.local');
-		$fp->addAllowedCameraDomain('https://' . $_SERVER['HTTP_HOST']);
-		$fp->addAllowedCameraDomain($serverUrl);
-		$fp->addAllowedMicrophoneDomain('https://nextcloud.local');
-		$fp->addAllowedMicrophoneDomain('https://' . $_SERVER['HTTP_HOST']);
-		$fp->addAllowedMicrophoneDomain($serverUrl);
-		$response->setFeaturePolicy($fp);
-	}
-
-	private function determineJitsiHost(): ?string {
-		$serverUrl = $this->appConfig->jitsiServerUrl();
-
-		if ($serverUrl === null) {
-			return null;
-		}
-
-		$urlParts = parse_url($serverUrl);
-		// @phpstan-ignore-next-line
-		return $urlParts['host'];
 	}
 }

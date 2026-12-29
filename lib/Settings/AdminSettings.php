@@ -8,15 +8,15 @@ use OCP\AppFramework\Http\TemplateResponse;
 use OCP\Settings\ISettings;
 
 class AdminSettings implements ISettings {
-	public function getForm() {
+	public function getForm(): TemplateResponse {
 		return new TemplateResponse('jitsi', 'admin', []);
 	}
 
-	public function getSection() {
+	public function getSection(): string {
 		return 'jitsi';
 	}
 
-	public function getPriority() {
+	public function getPriority(): int {
 		return 50;
 	}
 }

@@ -19,10 +19,7 @@ class Config {
 	public const BOOL_TRUE = '1';
 	public const BOOL_FALSE = '0';
 
-	/**
-	 * @var IConfig
-	 */
-	private $config;
+	private IConfig $config;
 
 	public function __construct(IConfig $config) {
 		$this->config = $config;
@@ -59,8 +56,7 @@ class Config {
 	}
 
 	public function displayJoinUsingTheJitsiApp(): bool {
-		// @phpstan-ignore-next-line
-		return $this->readBool(self::KEY_DISPLAY_JOIN_USING_THE_JITSI_APP, true);
+		return $this->readBool(self::KEY_DISPLAY_JOIN_USING_THE_JITSI_APP, true) ?? true;
 	}
 
 	private function readBool(string $key, ?bool $default = null): ?bool {
@@ -80,6 +76,6 @@ class Config {
 			''
 		);
 
-		return $value === '' ? null : $value;
+		return $value === '' ? null : (string) $value;
 	}
 }

@@ -1,0 +1,4 @@
+{
+  "nextcloudHost": "cloud.example.org",
+  "jitsiServerUrl": "https://meet.example.org/"
+}

@@ -2,3 +2,6 @@
 /vendor
 /translationtool.phar
 /js/*
+/.phpunit.result.cache
+/phpunit.xml
+/tests/test-config.local.json
