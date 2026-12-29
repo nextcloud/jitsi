@@ -21,7 +21,7 @@ OC.L10N.register(
     "JWT Audience (optional)" : "JWT-målgrupp (valfri)",
     "JWT Issuer (optional)" : "JWT-utfärdare (valfri)",
     "save" : "spara",
-    "saved" : "sparad",
+    "saved" : "sparat",
     "Saving …" : "Sparar …",
     "Conference rooms" : "Konferensrum",
     "Link copied" : "Länken har kopierats",
