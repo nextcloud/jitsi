@@ -43,7 +43,7 @@ OC.L10N.register(
     "App button not working?" : "Fungerar inte appknappen?",
     "Download the desktop app here ↗" : "Hämta skrivbordsappen här ↗",
     "The mobile app is available via the app store of your choice." : "Mobilappen finns i valfri appbutik.",
-    "After successful installation try the button again." : "Försök igen med knappen när appen har installerats.",
+    "After successful installation try the button again." : "Försök med knappen igen när appen har installerats.",
     "Still not working? Copy the link below and paste it into the input field on the Jitsi App start screen." : "Fungerar det fortfarande inte? Kopiera länken nedan och klistra in den i inmatningsfältet på Jitsi-appens startskärm.",
     "Browser" : "Webbläsare",
     "non-optimal" : "inte optimal",
