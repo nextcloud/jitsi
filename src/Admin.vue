@@ -144,6 +144,7 @@
 <script>
 
 import SettingsSection from '@nextcloud/vue/dist/Components/SettingsSection'
+import { parseAppConfigResponse } from './utils/appConfigParser'
 
 export default {
 	name: 'Admin',
@@ -194,19 +195,22 @@ export default {
 
 			this.saving = true
 			this.saved = false
+			this.errorMessage = ''
 
-			await Promise.all([
-				await this.updateSetting('jitsi_server_url', this.serverUrl),
-				await this.updateSetting('jwt_secret', this.jwtSecret),
-				await this.updateSetting('jwt_app_id', this.jwtAppId),
-				await this.updateSetting('jwt_audience', this.jwtAudience),
-				await this.updateSetting('jwt_issuer', this.jwtIssuer),
-				await this.updateSetting('help_link', this.helpLink),
-				await this.updateSetting('display_join_using_the_jitsi_app', this.displayJoinUsingTheJitsiApp),
-			])
-
-			this.saving = false
-			this.saved = true
+			try {
+				await Promise.all([
+					this.updateSetting('jitsi_server_url', this.serverUrl),
+					this.updateSetting('jwt_secret', this.jwtSecret),
+					this.updateSetting('jwt_app_id', this.jwtAppId),
+					this.updateSetting('jwt_audience', this.jwtAudience),
+					this.updateSetting('jwt_issuer', this.jwtIssuer),
+					this.updateSetting('help_link', this.helpLink),
+					this.updateSetting('display_join_using_the_jitsi_app', this.displayJoinUsingTheJitsiApp),
+				])
+				this.saved = true
+			} finally {
+				this.saving = false
+			}
 		},
 		sanitise() {
 			if (this.serverUrl && !this.serverUrl.endsWith('/')) {
@@ -247,25 +251,19 @@ export default {
 					})
 				)
 			} catch (e) {
-				this.error = this.t('jitsi', 'Failed to save settings')
+				this.errorMessage = this.t('jitsi', 'Failed to save settings')
 				throw e
 			}
 		},
-		async loadSetting(name, defaultValue = null) {
+		async loadSetting(name, defaultValue = '') {
 			try {
-				const resDocument = await new Promise((resolve, reject) =>
+				const result = await new Promise((resolve, reject) =>
 					OCP.AppConfig.getValue('jitsi', name, defaultValue, {
 						success: resolve,
 						error: reject,
 					})
 				)
-				if (resDocument.querySelector('status').textContent !== 'ok') {
-					this.errorMessage = this.t('jitsi', 'Failed to load settings')
-					console.error('Failed request', resDocument)
-					return
-				}
-				const dataEl = resDocument.querySelector('data')
-				return dataEl.firstElementChild.textContent
+				return parseAppConfigResponse(result, defaultValue)
 			} catch (e) {
 				this.errorMessage = this.t('jitsi', 'Failed to load settings')
 				throw e

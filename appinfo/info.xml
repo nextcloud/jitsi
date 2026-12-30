@@ -12,17 +12,18 @@ Features:
 - 🔎 Shows conference rooms in the global search
 - ✅ System test before joining a conference
 
-Please read the [documentation](https://github.com/nextcloud/jitsi).
+Please read the [documentation](https://github.com/icefinger/jitsi).
     </description>
-    <version>0.19.0</version>
-    <licence>agpl</licence>
+    <version>0.20.0</version>
+    <licence>AGPL-3.0-or-later</licence>
     <author mail="mail@michael-weimann.eu" homepage="https://weimann.digital/">Michael Weimann</author>
+    <author>Christophe Hugon, behalf of Lovelace</author>
     <namespace>jitsi</namespace>
     <category>social</category>
-    <bugs>https://github.com/nextcloud/jitsi/issues</bugs>
-    <website>https://github.com/nextcloud/jitsi</website>
-    <screenshot>https://github.com/nextcloud/jitsi/raw/master/screenshots/join.png</screenshot>
-    <screenshot>https://github.com/nextcloud/jitsi/raw/master/screenshots/rooms.png</screenshot>
+    <bugs>https://github.com/icefinger/jitsi/issues</bugs>
+    <website>https://github.com/icefinger/jitsi</website>
+    <screenshot>https://github.com/icefinger/jitsi/raw/master/screenshots/join.png</screenshot>
+    <screenshot>https://github.com/icefinger/jitsi/raw/master/screenshots/rooms.png</screenshot>
 
 	<settings>
 		<admin>OCA\jitsi\Settings\AdminSettings</admin>
@@ -30,7 +31,7 @@ Please read the [documentation](https://github.com/nextcloud/jitsi).
 	</settings>
 
     <dependencies>
-        <nextcloud min-version="25" max-version="31"/>
+        <nextcloud min-version="33" max-version="35"/>
     </dependencies>
     <navigations>
         <navigation>

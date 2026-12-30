@@ -7,7 +7,6 @@ namespace OCA\jitsi\Search;
 use OCA\jitsi\AppInfo\Application;
 use OCA\jitsi\Db\Room;
 use OCA\jitsi\Db\RoomMapper;
-use OCA\Theming\ThemingDefaults;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -19,46 +18,23 @@ use OCP\Search\SearchResultEntry;
 
 use function array_map;
 use function strpos;
-use function substr;
 
 class Provider implements IProvider {
-	/**
-	 * @var IL10N
-	 */
-	private $l;
-
-	/**
-	 * @var IURLGenerator
-	 */
-	private $urlGenerator;
-
-	/**
-	 * @var IUserSession
-	 */
-	private $userSession;
-
-	/**
-	 * @var RoomMapper
-	 */
-	private $roomMapper;
-
-	/**
-	 * @var ThemingDefaults
-	 */
-	private $themingDefaults;
+	private IL10N $l;
+	private IURLGenerator $urlGenerator;
+	private IUserSession $userSession;
+	private RoomMapper $roomMapper;
 
 	public function __construct(
 		IL10N $l,
 		IURLGenerator $urlGenerator,
 		IUserSession $userSession,
-		RoomMapper $roomMapper,
-		ThemingDefaults $themingDefaults
+		RoomMapper $roomMapper
 	) {
 		$this->l = $l;
 		$this->urlGenerator = $urlGenerator;
 		$this->userSession = $userSession;
 		$this->roomMapper = $roomMapper;
-		$this->themingDefaults = $themingDefaults;
 	}
 
 	public function getId(): string {
@@ -72,7 +48,6 @@ class Provider implements IProvider {
 	/**
 	 * @param string $route
 	 * @param array<mixed> $routeParameters
-	 * @return int
 	 */
 	public function getOrder(
 		string $route,
@@ -88,19 +63,15 @@ class Provider implements IProvider {
 
 	public function search(IUser $user, ISearchQuery $query): SearchResult {
 		$rooms = $this->retrieveRooms($query);
-		$iconUrl = $this->urlGenerator->getAbsoluteURL(
-			'/index.php/svg/jitsi/app?color=' . substr(
-				$this->themingDefaults->getColorPrimary(),
-				1
-			)
-		);
+		$iconUrl = $this->urlGenerator->imagePath(Application::APP_ID, 'app.svg');
+		$subline = $this->l->t('Conference room');
 
 		$roomResults = array_map(
-			function (Room $room) use ($iconUrl): SearchResultEntry {
+			function (Room $room) use ($iconUrl, $subline): SearchResultEntry {
 				return new SearchResultEntry(
 					$iconUrl,
 					$room->getName(),
-					'asd',
+					$subline,
 					$this->urlGenerator->linkToRoute(
 						Application::APP_ID . '.page.room',
 						[
