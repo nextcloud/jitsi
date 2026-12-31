@@ -26,7 +26,7 @@ OC.L10N.register(
     "Conference rooms" : "Sales de conferències",
     "Link copied" : "Enllaç copiat",
     "Cannot copy, please copy the link manually" : "No s'ha pogut copiar; copieu l'enllaç manualment",
-    "Copy to clipboard" : "Copia-ho al porta-papers",
+    "Copy to clipboard" : "Copia-ho al porta-retalls",
     "Conference" : "Conferència",
     "Conference left" : "Heu sortit de la conferència",
     "Problems detected" : "S'han detectat problemes",
