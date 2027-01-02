@@ -26,7 +26,7 @@ OC.L10N.register(
     "Conference rooms" : "會議室",
     "Link copied" : "已複製連結",
     "Cannot copy, please copy the link manually" : "無法複製，請手動複製連結",
-    "Copy to clipboard" : "複製到剪貼板",
+    "Copy to clipboard" : "複製到剪貼簿",
     "Conference" : "會議",
     "Conference left" : "離開了會議",
     "Problems detected" : "檢測到問題",
